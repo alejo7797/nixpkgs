@@ -7,13 +7,13 @@
 buildLakePackage {
   pname = "lean4-plausible";
   # nixpkgs-update: no auto update
-  version = "4.36.0-unstable-2026-11-16";
+  version = "4.37.0-rc2-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "leanprover-community";
     repo = "plausible";
-    rev = "054b228ce0ac61d767c6e71ba73a24728f191b72";
-    hash = "sha256-YMDN+GQ8Smv3NuEt73ihj/k/M9jxuZf5A9RoMZMa8yI=";
+    rev = "10a034bc597af9a00d9a375e525ec4a2cc927a07";
+    hash = "sha256-qMAHAncZGRj5PNEah4C506ntoZk3qC4kpSVSGaaY+oo=";
   };
 
   leanPackageName = "plausible";
