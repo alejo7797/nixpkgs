@@ -6,7 +6,7 @@
 
 leanPackages.buildLakePackage {
   pname = "con-leche";
-  version = "0-unstable-2026-11-17";
+  version = "0-unstable-2026-11-30";
 
   isLibrary = false;
 
@@ -14,8 +14,8 @@ leanPackages.buildLakePackage {
     owner = "leanprover";
     repo = "con-leche";
     # Make sure https://github.com/leanprover/con-leche/blob/${rev}/lean-toolchain matches our `lean4`
-    rev = "cd2eceab2e9b10404c663b468639c8aa99d0d1f2";
-    hash = "sha256-UyimwRmQCLG/SPnFdezKL8hdQ1SVIy0m4u9LCIp0rHY=";
+    rev = "b39985264357084714510fb740b6bb1bd41d1e67";
+    hash = "sha256-gCXtBNrP+LjyOsCocu+sGzh3oyrw+vbU/GAZBhtNwAE=";
   };
 
   meta = {
