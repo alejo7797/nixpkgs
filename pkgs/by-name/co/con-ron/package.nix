@@ -6,15 +6,15 @@
 
 rustPlatform.buildRustPackage {
   pname = "con-ron";
-  version = "0-unstable-2026-11-18";
+  version = "0-unstable-2026-11-30";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "leanprover";
     repo = "con-ron";
-    rev = "c77150ee9c51256a2e6ff5363b2e026e30126fe6";
-    hash = "sha256-50FcX5lABMekRUjDVUWXBLf8ZqxaacYX7vm7CBnVREY=";
+    rev = "45af676e734c2abdf6d3178f86bdf945b701b963";
+    hash = "sha256-UwHHeOwZ6U66u/RdpUjZ6KlnWOPukrO4IHZ0wayN1VM=";
   };
 
   cargoHash = "sha256-cxUCIOZDmZ1F2YoNQ2+C5XRUxPowGHZdVJ7ZPhnOjUc=";
