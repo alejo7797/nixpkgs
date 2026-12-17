@@ -8,13 +8,13 @@
 buildLakePackage {
   pname = "lean4-aesop";
   # nixpkgs-update: no auto update
-  version = "4.37.0-unstable-2026-12-15";
+  version = "4.38.0-rc2-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "leanprover-community";
     repo = "aesop";
-    rev = "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2";
-    hash = "sha256-YqqSmoLdkw6KVgauWirXLRJCtMhkrxKs0pWUeWHVaC8=";
+    rev = "f87ccd51e281863b9c2122609584fed4e6146ead";
+    hash = "sha256-WGpyADxGdQVMutcM7aq+Q8sUL0klPZSfedFux8Z2Lyo=";
   };
 
   leanPackageName = "aesop";

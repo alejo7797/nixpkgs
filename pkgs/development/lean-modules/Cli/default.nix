@@ -7,13 +7,13 @@
 buildLakePackage (finalAttrs: {
   pname = "lean4-cli";
   # nixpkgs-update: no auto update
-  version = "4.37.0";
+  version = "4.38.0-rc2";
 
   src = fetchFromGitHub {
     owner = "leanprover";
     repo = "lean4-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NnTgSgU7C+gkxDGiA6i02Qr3KIZEznrGpmdBaw781Gk=";
+    hash = "sha256-+WUoIrJx6wxrOLrskUYIstb9RFVoRCcN83mEceJsm98=";
   };
 
   leanPackageName = "Cli";

@@ -9,13 +9,13 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "leangz";
   # nixpkgs-update: no auto update
-  version = "0.1.22-pre2"; # Should match LEANTAR_VERSION in leanprover/lean4/CMakeLists.txt
+  version = "0.1.22-pre3"; # Should match LEANTAR_VERSION in leanprover/lean4/CMakeLists.txt
 
   src = fetchFromGitHub {
     owner = "Kha";
     repo = "leangz";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y3POVm7eWrlEo9fS/ntVcJJ/mt2aSxrEThNEo4jKa+o=";
+    hash = "sha256-IaLggLylHGMLxbWU6nm6sN7aYABZyT5p5L90kqyJIiY=";
   };
 
   cargoHash = "sha256-axSsZ1T1VNd7liTeVIYj2DICOo49CDV5821vcXqmw0Y=";
