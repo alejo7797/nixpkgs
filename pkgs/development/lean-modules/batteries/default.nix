@@ -7,13 +7,13 @@
 buildLakePackage {
   pname = "lean4-batteries";
   # nixpkgs-update: no auto update
-  version = "4.37.0-unstable-2026-12-15";
+  version = "4.38.0-rc2-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "leanprover-community";
     repo = "batteries";
-    rev = "18769424d1fbdc9c879be31a1c59d2f3aa5622b1";
-    hash = "sha256-RcvfaoaxNUn7035cHFZoydut+fl83Lu8GOi8XIpcieY=";
+    rev = "208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4";
+    hash = "sha256-KC0k1Nfj5hdEoeGOSjQ0E6AT/SuXyJd8NoIT6Jh/esI=";
   };
 
   leanPackageName = "batteries";

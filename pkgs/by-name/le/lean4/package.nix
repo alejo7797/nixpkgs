@@ -7,7 +7,6 @@
   gitMinimal,
   runtimeShell,
   which,
-  gmp,
   cadical,
   cadical' ? cadical.override { version = "3.0.1"; },
   leangz,
@@ -39,7 +38,7 @@ assert lib.elem leanStage [
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lean4";
-  version = "4.37.1";
+  version = "4.38.0-rc2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -48,19 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "leanprover";
     repo = "lean4";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hQrGbXoGd6/j2taKTGeY3XQ+clK5YFHYPHoQhDgBZms=";
+    hash = "sha256-FxFeIZN1WKbKvAPI9w8bQ+B5W3RF0t7ULEpue4HbIfg=";
   };
 
   patches = [
     # Darwin's stdenv uses GNU sed and the GNU coreutils
     ./macos-test-flags-gnu.patch
-
-    # Don't export `libcadical.a`'s symbols in Lean's shared libraries
-    (fetchpatch {
-      name = "cadical-no-reexport.patch";
-      url = "https://github.com/leanprover/lean4/commit/f6e08dbb2bc5e4f297d1a219f4da17d0abafde4d.patch";
-      hash = "sha256-MpXrHmGBWgEUX7E460fJX9CPfDoT5QEk4a1npCzVqJg=";
-    })
   ];
 
   postPatch = ''
@@ -94,7 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     cadical'
-    gmp
     libuv
     openssl
   ];
@@ -104,8 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
   mimalloc-src = fetchFromGitHub {
     owner = "microsoft";
     repo = "mimalloc";
-    tag = "v3.4.5";
-    hash = "sha256-vNVZw2YsDkf0GcdFTNb/fXMQLQYvoc8P425LupPShpo=";
+    tag = "v3.6.1";
+    hash = "sha256-9ojjdV48VSWQ6Wiycmr7Dw44cNAV5doie6oWlMe7i00=";
   };
 
   preConfigure = ''
@@ -130,6 +121,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Fix `System.Platform.target` not being set
     "-DLEAN_PLATFORM_TARGET=${stdenv.hostPlatform.config}"
+
+    # TODO: remove before marking the PR ready
+    "-DLEAN_SPECIAL_VERSION_DESC=rc1"
   ];
 
   preBuild = ''
