@@ -7,13 +7,13 @@
 buildLakePackage {
   pname = "lean4-Qq";
   # nixpkgs-update: no auto update
-  version = "4.37.0-unstable-2026-12-15";
+  version = "4.38.0-rc2-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "leanprover-community";
     repo = "quote4";
-    rev = "18f91fdfbd847b5caa9f53cab0431d61a070bb7e";
-    hash = "sha256-IphClrQZNOjCAUijNerLwEh+Rlvu7c0rR9dx5sNi8o4=";
+    rev = "8fd9207ab2d145907fc9e34d772fe56a188c195f";
+    hash = "sha256-jivQm7wrfdukXPoD2Xgs9XhV1z99vocTqyka1y4jDiQ=";
   };
 
   leanPackageName = "Qq";

@@ -8,13 +8,13 @@
 buildLakePackage {
   pname = "lean4-importGraph";
   # nixpkgs-update: no auto update
-  version = "4.37.0-unstable-2026-12-15";
+  version = "4.38.0-rc2-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "leanprover-community";
     repo = "import-graph";
-    rev = "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4";
-    hash = "sha256-5meSf2/s6uxGR4ASeKugiqrELxJg3JWZiOpqpmiL4QU=";
+    rev = "f056aa77bfb9d33973444dc50bde42e58afbdc39";
+    hash = "sha256-ZGe/YFAEvSZGHLFkRvYejslK9wwt43X9fV1IPOlkvAE=";
   };
 
   leanPackageName = "importGraph";
