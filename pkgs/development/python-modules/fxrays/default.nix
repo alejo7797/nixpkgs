@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fxrays";
-  version = "1.3.6";
+  version = "1.3.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "3-manifolds";
     repo = "FXrays";
     tag = "${finalAttrs.version}_as_released";
-    hash = "sha256-IwEY54zDXqMci7WRvhueDJidTsbMwv6eqQSGZzFOtnQ";
+    hash = "sha256-/vSRAabTWsqM6OXcPr8r4ThOiIR9MJfryaNUIYCcaYE=";
   };
 
   build-system = [
