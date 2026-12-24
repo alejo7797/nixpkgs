@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "knot-floer-homology";
-  version = "1.2.2";
+  version = "1.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "3-manifolds";
     repo = "knot_floer_homology";
     tag = "${finalAttrs.version}_as_released";
-    hash = "sha256-Gw9k9AaUVTBzE+ERUH8VgS//aVT03DdKozpL8xLG4No=";
+    hash = "sha256-BZtcS3Zn5MiKjmrjdChlSq9pG7JEfdRRdw1armbRINM=";
   };
 
   build-system = [
