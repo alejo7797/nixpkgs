@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
-    # Darwin's stdenv uses GNU sed and the GNU coreutils
+    # https://github.com/leanprover/lean4/issues/17194
     ./macos-test-flags-gnu.patch
 
     # Don't export `libcadical.a`'s symbols in Lean's shared libraries
@@ -81,11 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    cadical'
     cmake
     pkg-config
     makeWrapper
-    leangz # Provides leantar
     gitMinimal
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -116,8 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Intentionally untyped i.e. no `-DFOO:BOOL=FALSE`. The top-level CMakeLists.txt will not forward
   # the flags to each stage otherwise.
   cmakeFlags = [
+    "-DCADICAL=${lib.getExe cadical'}"
     "-DCADICAL_INCLUDE_DIR=${lib.getDev cadical'}/include"
     "-DCADICAL_LIB=${lib.getLib cadical'}/lib/libcadical.a"
+
+    "-DLEANTAR=${lib.getExe' leangz "leantar"}"
 
     "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
     "-DUSE_MIMALLOC=${if enableMimalloc then "ON" else "OFF"}"
