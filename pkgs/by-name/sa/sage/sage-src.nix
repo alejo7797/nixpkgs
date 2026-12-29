@@ -62,13 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
     # read-only fail ~49 doctests with EROFS.
     # https://github.com/sagemath/sage/pull/43035
     ./patches/rich-output-read-only-store.patch
-
-    # https://github.com/sagemath/sage/pull/41637 causes problems when
-    # docbuilding.
-    ./patches/remove-pyi-references.patch
-
-    # https://github.com/sagemath/sage/pull/43269
-    ./patches/fix-docbuild-builder-test.patch
   ]
   ++ lib.optionals (stdenv.cc.isClang) [
     # https://github.com/NixOS/nixpkgs/pull/264126
@@ -90,9 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/sagemath/sage/issues/42473
     ./patches/lower-sleep2-test-threshold.patch
 
-    # https://github.com/sagemath/sage/issues/32187
-    # https://github.com/sagemath/sage/issues/37248
-    ./patches/bad-perm_gps-tests.patch
+    # https://github.com/sagemath/sage/pull/42910, landed in 11.0.beta2
+    (fetchpatch2 {
+      url = "https://github.com/sagemath/sage/commit/01c1e152abadd42e13f781cd4f43f8d92395f0f0.patch?full_index=1";
+      hash = "sha256-9gz9C9/vtYtU4cDGdqepfqgc01463xxoR1UiyNdRP1A=";
+    })
   ];
 
   # Patches needed because of package updates. We could just pin the versions of
@@ -102,23 +97,18 @@ stdenv.mkDerivation (finalAttrs: {
   # should come from or be proposed to upstream. This list will probably never
   # be empty since dependencies update all the time.
   packageUpgradePatches = [
-    # Arch patch to deal with new warning in highs-1.16
-    (fetchpatch2 {
-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/sagemath/-/raw/328483f581871f59ecb9e4e38b15199aab1fd960/highs-1.16.patch";
-      hash = "sha256-41JUbjEIPV8MrCrf3k5ceBKfomeacDPqppbth5eE69U=";
-    })
-
-    # fix highs doctests (see https://github.com/sagemath/sage/pull/43151)
-    (fetchpatch2 {
-      url = "https://github.com/sagemath/sage/commit/e23727644b5eb7cb90117afe39b6bdd6c0ce20d3.patch?full_index=1";
-      hash = "sha256-ASfkjYZfu4zDOGDw+xnJpon6Qnwq8as5txQ6l2B8tmU=";
-    })
-
     # https://github.com/sagemath/sage/pull/42835, landed in 11.0.beta0
     (fetchpatch2 {
       name = "networkx-3.7-update.patch";
       url = "https://github.com/sagemath/sage/commit/64641e6336635af61bc3216c747c70506817436a.patch?full_index=1";
       hash = "sha256-qJoNqUKFWGjP6OkMlySjUIo2I3xEsT2n8B4mz7XkFqY=";
+    })
+
+    # https://github.com/sagemath/sage/pull/43151, landed in 11.0.beta7
+    (fetchpatch2 {
+      name = "highs-1.16-update.patch";
+      url = "https://github.com/sagemath/sage/commit/e23727644b5eb7cb90117afe39b6bdd6c0ce20d3.patch?full_index=1";
+      hash = "sha256-ASfkjYZfu4zDOGDw+xnJpon6Qnwq8as5txQ6l2B8tmU=";
     })
   ];
 
@@ -134,16 +124,13 @@ stdenv.mkDerivation (finalAttrs: {
   dontCheckForBrokenSymlinks = true;
 
   postPatch = ''
-    # fixes tests
+    # This used to only cause trouble when docbuilding, but now there is a
+    # test that fails because of it too
     sed -i '/assert/d' build/sage_bootstrap/env.py
 
     # https://github.com/sagemath/sage/issues/40784
     substituteInPlace src/sage/schemes/elliptic_curves/gp_simon.py \
       --replace-fail '(0, 2, [])' '...'
-
-    # https://github.com/sagemath/sage/pull/42910
-    substituteInPlace src/sage/misc/sagedoc.py \
-      --replace-fail "   <span" "   ...<span"
 
     # Make sure sage can at least be imported without setting any environment
     # variables. It won't be close to feature complete though.
@@ -170,6 +157,16 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     tar xzf ${finalAttrs.configure-src}
     rm configure
+
+    # meson.build generates these __init__.py files in the source tree at
+    # configure time
+    initFiles=$(sed -n "s|^  '\(src/.*/__init__\.py\)',\$|\1|p" meson.build)
+    if [ -z "$initFiles" ]; then
+      echo "no __init__.py list found in meson.build" >&2; exit 1
+    fi
+    for f in $initFiles; do
+      echo "# Here so that cython creates the correct module name" >"$f"
+    done
   '';
 
   installPhase = ''
