@@ -4,7 +4,6 @@
   python,
   buildPythonPackage,
   nix-update-script,
-  fetchurl,
 
   # build-time dependencies
   setuptools,
@@ -14,15 +13,6 @@
   # runtime dependencies
   gmp,
   pari,
-  pari_2_15 ? pari.overrideAttrs (
-    finalAttrs: oldAttrs: {
-      version = "2.15.4";
-      src = fetchurl {
-        url = "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor finalAttrs.version}/pari-${finalAttrs.version}.tar.gz";
-        hash = "sha256-w1Rb/uDG37QLd/tLurr5mdguYAabn20ovLbPAEyMXA8=";
-      };
-    }
-  ),
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -39,6 +29,9 @@ buildPythonPackage (finalAttrs: {
 
   patches = [
     ./dynamic_libs.patch
+
+    # https://github.com/3-manifolds/CyPari/pull/11
+    ./pari_2_17.patch
   ];
 
   postPatch = ''
@@ -50,7 +43,7 @@ buildPythonPackage (finalAttrs: {
   preBuild = ''
     # `autogen` looks for `gphelp` and PARI data files here
     mkdir libcache
-    ln -s ${pari_2_15} libcache/pari
+    ln -s ${pari} libcache/pari
   '';
 
   build-system = [
@@ -64,7 +57,7 @@ buildPythonPackage (finalAttrs: {
 
   buildInputs = [
     gmp
-    pari_2_15
+    pari
   ];
 
   pythonImportsCheck = [ "cypari" ];
